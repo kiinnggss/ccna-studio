@@ -1,0 +1,1266 @@
+/* ============================================================
+   CCNA Studio — Next-Gen Cisco Packet Tracer & CCNA Cyber Studio
+   Design System inspired by modern Dribbble Packet Tracer redesigns,
+   Olos Academy dark cinematic aesthetics, and Cisco IOS tooling.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ── Color Palette (Deep Obsidian & Cisco Cyber Neon) ── */
+  --bg-app: #0c0d10;
+  --bg-canvas: #121318;
+  --canvas-dots: rgba(255, 255, 255, 0.08);
+
+  /* Surface layers */
+  --surface-panel: #181920;
+  --surface-card: #1f212a;
+  --surface-elevated: #272a36;
+  --surface-floating: rgba(22, 23, 30, 0.92);
+  --surface-modal: #16171e;
+  --surface-terminal: #0b0c0f;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-medium: rgba(255, 255, 255, 0.12);
+  --border-highlight: rgba(255, 255, 255, 0.22);
+
+  /* Accent Colors */
+  --cisco-blue: #0066ff;
+  --cisco-blue-glow: rgba(0, 102, 255, 0.45);
+  --cisco-cyan: #00e5ff;
+  --neon-green: #00e575;
+  --neon-green-glow: rgba(0, 229, 117, 0.45);
+  --neon-amber: #ffaa00;
+  --neon-coral: #ff4766;
+  --neon-purple: #a855f7;
+
+  /* Text colors */
+  --text-pure: #ffffff;
+  --text-primary: #e6e8ee;
+  --text-secondary: #9ba1b0;
+  --text-muted: #5e6475;
+  --text-dark: #121316;
+
+  /* Typography */
+  --font-ui: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Sizing & Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-floating: 0 16px 36px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--border-subtle);
+  --shadow-modal: 0 24px 60px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--border-medium);
+  --shadow-glow-blue: 0 0 24px var(--cisco-blue-glow);
+  --shadow-glow-green: 0 0 20px var(--neon-green-glow);
+
+  /* Transitions */
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Base Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  outline: none;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ── Typography Utilities ── */
+.font-display { font-family: var(--font-display); }
+.font-mono { font-family: var(--font-mono); }
+
+/* ── Master App Layout ── */
+.studio-root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-app);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Top Cisco Bar (Header) ── */
+.cisco-navbar {
+  height: 58px;
+  background: var(--bg-app);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 50;
+  flex-shrink: 0;
+}
+
+.cisco-navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cisco-logo-icon {
+  display: flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 18px;
+  color: var(--text-pure);
+}
+
+.cisco-bar {
+  width: 3px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+.cisco-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+.cisco-mode-pill:hover {
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+}
+
+.cisco-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+.cisco-breadcrumb:hover {
+  border-color: var(--border-highlight);
+  background: var(--surface-elevated);
+}
+
+.cisco-navbar-center {
+  display: flex;
+  align-items: center;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+}
+
+.cisco-nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.2s var(--ease-smooth);
+}
+.cisco-nav-tab:hover {
+  color: var(--text-pure);
+}
+.cisco-nav-tab.active {
+  background: var(--cisco-blue);
+  color: var(--text-pure);
+  box-shadow: 0 2px 12px var(--cisco-blue-glow);
+}
+
+.cisco-navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-cisco-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: all 0.2s var(--ease-smooth);
+}
+
+.btn-cisco-primary {
+  background: var(--cisco-blue);
+  color: var(--text-pure);
+  box-shadow: 0 4px 14px var(--cisco-blue-glow);
+}
+.btn-cisco-primary:hover {
+  background: #1a75ff;
+  transform: translateY(-1px);
+}
+
+.btn-cisco-neon {
+  background: var(--neon-green);
+  color: #000;
+  font-weight: 800;
+  box-shadow: 0 4px 14px var(--neon-green-glow);
+}
+.btn-cisco-neon:hover {
+  background: #1aff8c;
+  transform: translateY(-1px);
+}
+
+.btn-cisco-ghost {
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+.btn-cisco-ghost:hover {
+  background: var(--surface-elevated);
+  border-color: var(--border-medium);
+}
+
+.cisco-xp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 170, 0, 0.12);
+  border: 1px solid rgba(255, 170, 0, 0.3);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--neon-amber);
+}
+
+/* ── Main Studio Body ── */
+.studio-body {
+  flex: 1;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Dotted Matrix Canvas ── */
+.pt-canvas-container {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(var(--canvas-dots) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  overflow: hidden;
+  display: flex;
+}
+
+/* ── Floating Left Tool Palette ── */
+.pt-tool-palette {
+  position: absolute;
+  left: 20px;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface-floating);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 8px 6px;
+  box-shadow: var(--shadow-floating);
+  z-index: 30;
+}
+
+.pt-tool-btn {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 16px;
+  transition: all 0.18s ease;
+}
+.pt-tool-btn:hover {
+  background: var(--surface-elevated);
+  color: var(--text-pure);
+}
+.pt-tool-btn.active {
+  background: var(--cisco-blue);
+  color: var(--text-pure);
+  box-shadow: 0 0 14px var(--cisco-blue-glow);
+}
+
+/* ── Floating Real-time / Simulation Toggle ── */
+.pt-sim-mode-toggle {
+  position: absolute;
+  left: 78px;
+  top: 24px;
+  display: flex;
+  align-items: center;
+  background: var(--surface-floating);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+  box-shadow: var(--shadow-floating);
+  z-index: 30;
+}
+
+.pt-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+}
+.pt-mode-btn:hover {
+  color: var(--text-primary);
+}
+.pt-mode-btn.active {
+  background: var(--surface-elevated);
+  color: var(--text-pure);
+  border: 1px solid var(--border-medium);
+}
+
+/* ── Topology Interactive Canvas ── */
+.pt-topology-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+}
+
+.topology-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.topology-cable-glow {
+  stroke: rgba(0, 102, 255, 0.35);
+  stroke-width: 5;
+  filter: blur(3px);
+}
+
+.topology-cable-line {
+  stroke: #2c303d;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.topology-cable-active {
+  stroke: var(--cisco-blue);
+  stroke-width: 2.5;
+  stroke-dasharray: 8 6;
+  animation: cablePulse 1.2s linear infinite;
+}
+
+@keyframes cablePulse {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.topology-packet-bullet {
+  fill: var(--cisco-cyan);
+  filter: drop-shadow(0 0 6px var(--cisco-cyan));
+}
+
+/* ── Topology Device Nodes (Packet Tracer Cards) ── */
+.pt-device-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  z-index: 20;
+  transition: transform 0.2s var(--ease-spring);
+}
+.pt-device-node:hover {
+  transform: translate(-50%, -52%) scale(1.04);
+}
+
+.pt-device-card {
+  width: 68px;
+  height: 68px;
+  background: var(--surface-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  position: relative;
+  transition: all 0.25s var(--ease-smooth);
+}
+
+.pt-device-node.active .pt-device-card {
+  background: var(--cisco-blue);
+  border-color: #66a3ff;
+  box-shadow: 0 12px 36px var(--cisco-blue-glow), 0 0 0 3px rgba(0, 102, 255, 0.3);
+}
+
+.pt-device-icon {
+  width: 36px;
+  height: 36px;
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+}
+
+.pt-device-node.active .pt-device-icon {
+  color: var(--text-pure);
+}
+
+/* Glowing Port LEDs on device edges */
+.pt-port-led {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--neon-green);
+  border: 2px solid var(--bg-canvas);
+  box-shadow: 0 0 8px var(--neon-green);
+}
+.pt-port-led.top { top: -4px; left: calc(50% - 5px); }
+.pt-port-led.bottom { bottom: -4px; left: calc(50% - 5px); }
+.pt-port-led.left { left: -4px; top: calc(50% - 5px); }
+.pt-port-led.right { right: -4px; top: calc(50% - 5px); }
+
+.pt-device-info {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.pt-device-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-pure);
+  white-space: nowrap;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.pt-device-ip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: rgba(0, 0, 0, 0.5);
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  margin-top: 2px;
+}
+
+/* ── Floating Bottom Device Drawer ── */
+.pt-device-dock {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-floating);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 8px 16px;
+  box-shadow: var(--shadow-floating);
+  z-index: 30;
+}
+
+.pt-dock-category {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pt-dock-item {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  position: relative;
+}
+.pt-dock-item:hover {
+  background: var(--surface-elevated);
+  color: var(--text-pure);
+  transform: translateY(-2px);
+}
+.pt-dock-item.active {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-medium);
+  color: var(--cisco-cyan);
+}
+
+.pt-dock-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 0 6px;
+}
+
+/* ── Right Floating Simulation & Tasks Panel ── */
+.pt-sim-panel {
+  width: 430px;
+  height: calc(100% - 48px);
+  position: absolute;
+  right: 24px;
+  top: 24px;
+  background: var(--surface-floating);
+  backdrop-filter: blur(28px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-modal);
+  z-index: 35;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-smooth);
+}
+
+.pt-panel-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.pt-panel-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-pure);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pt-playback-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-panel);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+}
+
+.pt-play-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  font-size: 12px;
+  transition: all 0.15s ease;
+}
+.pt-play-btn:hover {
+  background: var(--surface-elevated);
+  color: var(--text-pure);
+}
+
+.pt-panel-tabs {
+  display: flex;
+  padding: 6px 16px;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.pt-panel-tab {
+  flex: 1;
+  text-align: center;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+.pt-panel-tab:hover {
+  color: var(--text-primary);
+}
+.pt-panel-tab.active {
+  background: var(--surface-elevated);
+  color: var(--text-pure);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.pt-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Task Checklist Cards in Panel ── */
+.pt-task-row {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.pt-task-row:hover {
+  border-color: var(--border-medium);
+  background: var(--surface-elevated);
+}
+.pt-task-row.completed {
+  border-color: rgba(0, 229, 117, 0.25);
+  background: rgba(0, 229, 117, 0.05);
+}
+
+.pt-task-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pt-task-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pt-task-check-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: transparent;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.pt-task-row.completed .pt-task-check-circle {
+  border-color: var(--neon-green);
+  background: var(--neon-green);
+  color: #000;
+}
+
+.pt-task-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.pt-task-row.completed .pt-task-name {
+  color: var(--neon-green);
+}
+
+.pt-task-xp {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--neon-amber);
+  background: rgba(255, 170, 0, 0.12);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.pt-task-hint-box {
+  margin-top: 4px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--cisco-blue);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* ── Floating Cisco IOS CLI Terminal Modal (`original-d02ed97f802a0cda552e58568cc3665c.webp`) ── */
+.pt-cli-modal {
+  position: absolute;
+  left: 80px;
+  bottom: 84px;
+  width: 560px;
+  height: 440px;
+  background: var(--surface-floating);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-modal);
+  z-index: 40;
+  overflow: hidden;
+  animation: modalPop 0.25s var(--ease-spring);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.pt-cli-modal-header {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #191b22;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pt-cli-modal-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-pure);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pt-cli-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pt-cli-icon-btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--text-muted);
+  font-size: 14px;
+  transition: all 0.15s ease;
+}
+.pt-cli-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-pure);
+}
+
+.pt-cli-modal-nav {
+  display: flex;
+  padding: 0 16px;
+  gap: 20px;
+  background: #14151a;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pt-cli-nav-item {
+  padding: 10px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  position: relative;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.pt-cli-nav-item:hover {
+  color: var(--text-primary);
+}
+.pt-cli-nav-item.active {
+  color: var(--text-pure);
+}
+.pt-cli-nav-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: var(--cisco-blue);
+  border-radius: 2px 2px 0 0;
+}
+
+.pt-cli-screen-wrapper {
+  flex: 1;
+  background: var(--surface-terminal);
+  margin: 12px 14px 6px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.pt-cli-subtitle {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 8px 14px 4px;
+}
+
+.pt-cli-screen {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+
+.cli-line-system { color: var(--text-muted); font-style: italic; }
+.cli-line-prompt { color: var(--text-secondary); font-weight: 600; }
+.cli-line-cmd { color: var(--neon-green); font-weight: 600; }
+.cli-line-desc { color: var(--cisco-cyan); }
+.cli-line-error { color: var(--neon-coral); }
+.cli-line-output { color: var(--text-primary); }
+
+.pt-cli-input-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 10px;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.pt-cli-prompt {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--cisco-cyan);
+  white-space: nowrap;
+}
+
+.pt-cli-input {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--neon-green);
+  caret-color: var(--neon-green);
+}
+
+.pt-cli-footer {
+  padding: 8px 14px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pt-cli-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pt-chip-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+.pt-chip-btn:hover {
+  background: var(--surface-elevated);
+  color: var(--text-pure);
+  border-color: var(--border-medium);
+}
+
+.pt-cli-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pt-pill-btn-sm {
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: all 0.18s ease;
+}
+.pt-pill-btn-sm:hover {
+  background: var(--surface-elevated);
+  border-color: var(--border-medium);
+}
+
+/* ── Fullscreen Study Views (Textbook, Quiz, Subnet Trainer) ── */
+.studio-fullscreen-view {
+  flex: 1;
+  height: 100%;
+  overflow-y: auto;
+  padding: 36px 24px;
+  background: var(--bg-app);
+  display: flex;
+  justify-content: center;
+}
+
+.studio-content-container {
+  width: 100%;
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Concept Cards ── */
+.pt-concept-card {
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.pt-concept-card:hover {
+  border-color: var(--border-medium);
+  background: var(--surface-card);
+}
+.pt-concept-card.expanded {
+  border-color: var(--cisco-blue);
+  box-shadow: 0 4px 20px rgba(0, 102, 255, 0.15);
+}
+
+.concept-header-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.concept-icon-box {
+  width: 40px;
+  height: 40px;
+  background: rgba(0, 102, 255, 0.12);
+  border: 1px solid rgba(0, 102, 255, 0.25);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--cisco-cyan);
+}
+
+.concept-title-box {
+  flex: 1;
+}
+
+.concept-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-pure);
+}
+
+.concept-highlight-badge {
+  display: inline-block;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--cisco-cyan);
+  background: rgba(0, 229, 255, 0.1);
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+}
+
+/* ── Quiz Engine Card ── */
+.pt-quiz-box {
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 28px 32px;
+  box-shadow: var(--shadow-modal);
+}
+
+.pt-quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  font-size: 14px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  margin-bottom: 12px;
+}
+.pt-quiz-option:hover {
+  background: var(--surface-elevated);
+  border-color: var(--border-medium);
+}
+.pt-quiz-option.selected {
+  border-color: var(--cisco-blue);
+  background: rgba(0, 102, 255, 0.12);
+}
+.pt-quiz-option.correct {
+  border-color: var(--neon-green);
+  background: rgba(0, 229, 117, 0.12);
+}
+.pt-quiz-option.incorrect {
+  border-color: var(--neon-coral);
+  background: rgba(255, 71, 102, 0.12);
+}
+
+.pt-quiz-letter {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* ── Subnet Cyber Drill ── */
+.pt-subnet-card {
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-modal);
+}
+
+.pt-subnet-input-field {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 14px 18px;
+  background: var(--surface-terminal);
+  border: 1.5px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  color: var(--neon-green);
+  transition: border-color 0.2s ease;
+}
+.pt-subnet-input-field:focus {
+  border-color: var(--cisco-cyan);
+}
+.pt-subnet-input-field.correct {
+  border-color: var(--neon-green);
+}
+.pt-subnet-input-field.incorrect {
+  border-color: var(--neon-coral);
+}
+
+/* ── Textbook Lesson View Styles ── */
+.pt-lesson-article {
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 36px 40px;
+  box-shadow: var(--shadow-modal);
+}
+
+.pt-lesson-article h1 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-pure);
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+
+.pt-lesson-article h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-pure);
+  margin: 28px 0 14px;
+}
+
+.pt-lesson-article p {
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.75;
+  margin-bottom: 16px;
+}
+
+.pt-lesson-article pre {
+  background: var(--surface-terminal);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--cisco-cyan);
+  overflow-x: auto;
+  margin: 18px 0;
+}
+
+.pt-lesson-article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 13px;
+}
+
+.pt-lesson-article th {
+  background: var(--surface-card);
+  padding: 10px 14px;
+  font-weight: 700;
+  text-align: left;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-pure);
+}
+
+.pt-lesson-article td {
+  padding: 10px 14px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+/* ── Module Selection Modal / Dropdown ── */
+.pt-module-dropdown {
+  position: absolute;
+  top: 64px;
+  left: 20px;
+  width: 340px;
+  background: var(--surface-modal);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  padding: 8px;
+  box-shadow: var(--shadow-modal);
+  z-index: 60;
+  animation: modalPop 0.2s var(--ease-spring);
+}
+
+.pt-module-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.18s ease;
+  cursor: pointer;
+}
+.pt-module-option:hover {
+  background: var(--surface-elevated);
+  color: var(--text-pure);
+}
+.pt-module-option.active {
+  background: rgba(0, 102, 255, 0.15);
+  color: var(--cisco-blue);
+}
+
+.pt-module-progress-chip {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.pt-module-option.active .pt-module-progress-chip {
+  color: var(--cisco-cyan);
+}
